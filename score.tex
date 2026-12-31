@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\definecolor{shade}{RGB}{233,244,250}
+\definecolor{markclr}{RGB}{151,65,24}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Lipschitz scores for diameter partitions in four dimensions},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dist}{\operatorname{dist}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}Lipschitz scores for diameter partitions\\in four dimensions}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+Google Antigravity with Gemini 4 Neon proposed the maximum edge inner product
+as an objective and explored singular diameter directions.
+OpenAI Codex with GPT models developed the proofs, wrote the paper and conducted the
+internal reviews. There has been no independent human verification.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+Give each point of a compact set of positive diameter in four dimensions
+a probability vector on five colours, varying Lipschitz continuously.
+If independent samples agree with probability at most $1/9$ on every
+diametral pair, the set admits a partition into at most five parts of
+strictly smaller diameter. At equality, taking the regions where each
+colour is most probable can fail. We show that failure of the partition
+would force finitely many Lipschitz curves to approximate a disk to
+second order at every small scale. For a fixed Lipschitz bound $L\ge1$
+on a set of diameter one we can increase $1/9$ by $\exp(-CL^5)$ for an
+absolute $C>0$. We also give a criterion using independent assignments
+on finite samples and a bound on pairs near the diameter.
+\end{abstract}
+
+\section{The endpoint for diameter graphs}
+
+Let $K\subset\R^4$ be compact of diameter one. Write $x\sim y$ when
+$|x-y|=1$, and call such pairs edges. A \emph{score} is a map
+$u\colon K\to\Delta$, where $\Delta=\{p\in[0,1]^5:\sum_i p_i=1\}$.
+For continuous scores put
+\[
+ J(u)=\max_{x\sim y}u(x)\cdot u(y).
+\]
+This is the largest chance that two independent draws, one at each end of
+an edge, give the same colour.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] $K$ can be partitioned into at most five nonempty parts of diameter strictly below one.
+\item[(ii)] Some Lipschitz score has $J(u)=0$.
+\item[(iii)] Some Lipschitz score has $J(u)\le 1/9$.
+\end{enumerate}
+\end{theorem}
+
+An independent set contains no edge. A compact independent set has diameter
+strictly below one if nonempty. Thus (i) is equivalent to a cover by five
+closed independent sets. Take closures in one direction, and remove overlaps
+in order and discard empty sets in the other. Scaling and taking closures extend this equivalence to bounded sets of positive diameter.
+
+Given such a cover, choose $\eta>0$ with $2\eta<1-\operatorname{diam}F$
+for every nonempty member $F$. Use $(\eta-\dist(x,F))_+$ as its weight
+and zero for empty members. Normalising by the sum, at least $\eta$,
+gives a Lipschitz score. Adjacent points have disjoint positive supports.
+This proves (i)$\Rightarrow$(ii), and (ii)$\Rightarrow$(iii) is immediate.
+
+The issue is (iii)$\Rightarrow$(i). On a general closed graph on a compact
+metric space, a Lipschitz score at $1/9$ can allow an ordinary five-colouring
+while six closed independent sets are needed \cite[Theorem~1 and \S3]{comp}.
+Sections~\ref{loc}--\ref{force}
+turn persistent clashes into a local configuration of diameter edges.
+Sections~\ref{rank}--\ref{length} show that there is too little room for
+these configurations. Sections~\ref{margin} and~\ref{finite} give a quantitative
+bound and a finite sample criterion. We do not construct a score
+as in (iii) for every $K$, so the four-dimensional Borsuk problem remains
+open in this work.
+
+\newpage
+\section{Which ties can survive?}\label{types}
+
+For a continuous $f\colon K\to\R^5$ the five regions
+$\{x:f_i(x)=\max_j f_j(x)\}$ are closed and cover $K$. Call an edge a
+\emph{clash} for $f$ if some coordinate is maximal at both ends, ties
+included. Assume (iii) and the failure of (i).
+Then \emph{every} continuous $f$ has a clash. Only the original score
+$u$ needs to take values in $\Delta$.
+
+For nonempty $B\subseteq[5]=\{1,\ldots,5\}$ let $p_B$ be uniform on $B$.
+We abbreviate $\{1,2,3\}$ to $123$, and so on.
+
+\begin{lemma}\label{tie}
+If $p,q\in\Delta$ have a common maximal coordinate $i$, then $p\cdot q\ge1/9$.
+Equality holds precisely for $p=p_B$, $q=p_C$ with
+$|B|=|C|=3$ and $B\cap C=\{i\}$.
+\end{lemma}
+\begin{proof}
+For the distinct positive values $h_1<\cdots<h_s$ of $p$, set $h_0=0$
+and $B_j=\{k:p_k\ge h_j\}$. Then
+\[
+ p=\sum_{j=1}^s(h_j-h_{j-1})|B_j|p_{B_j}.
+\]
+Each coordinate telescopes and the weights sum to one. Do the same for $q$.
+Every pair $B,C$ in the two expansions contains $i$ in its intersection.
+With $r=|B\cap C|$ and $|B|+|C|\le5+r$,
+\[
+ p_B\cdot p_C=\frac{r}{|B||C|}\ge\frac{4r}{(5+r)^2}\ge\frac19.
+\]
+The middle bound increases strictly for $1\le r\le5$. Equality forces
+$r=1$ and $|B|=|C|=3$ for every pair. The sets in each expansion are
+strictly nested, so each expansion has one term.
+\end{proof}
+
+\paragraph{A clash in full dimension.}
+In the ball $|x|\le1/2$ take the two caps $|x_1|\ge1/4$.
+Give one cap $p_{123}$ and the other $p_{145}$. The gap makes this score
+Lipschitz. All edges join antipodes and have inner product $1/9$.
+The first maximal region contains both caps, although the caps themselves
+give a partition of smaller diameter.
+
+\paragraph{Ordinary colouring and closed covers.}
+For a score with $J(u)\le1/9$, choose a largest coordinate at every point.
+At $p_B$ for a triple $B$, choose $i\in B$ with $i+1\in B$ cyclically
+modulo five. This exists since a triple cannot avoid consecutive indices.
+No clash can survive this choice, since two triples choosing $i$ would
+also share $i+1$. But the chosen sets need not be closed. Indeed on the
+union of the triangular faces of $\Delta$, join pairs with inner product
+at most $1/9$. This is a closed loopless graph and the identity score is
+Lipschitz. Its five simplex vertices $e_i$ force every closed five-cover by
+independent sets to respect face supports. The face argument in
+\cite[\S3]{comp} shows that such a cover is impossible. This comparison
+is background only. We give the full proof for diameter graphs here.
+
+\paragraph{The graph of types.}
+Join two triples in $\T=\binom{[5]}3$ if they intersect in exactly one
+index, the label of their edge. Write $B\sim_P C$ for this adjacency.
+Taking complements gives the Petersen graph $P$ on disjoint pairs.
+At each triple its three labels occur once each.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.74cm,pt/.style={draw=link,fill=shade,rounded corners=2pt,
+ inner xsep=5pt,inner ysep=2pt,font=\small}]
+\node[pt] (a) at (0,2.3) {$123$};
+\foreach \x/\b/\lab/\c/\d in {-4/145/1/234/235,0/245/2/134/135,4/345/3/124/125}{
+\node[pt] (b) at (\x,1.1) {$\b$};
+\node[pt] (c) at (\x-1,0) {$\c$};
+\node[pt] (d) at (\x+1,0) {$\d$};
+\draw[link] (a)--node[midway,fill=white,inner sep=1pt,font=\footnotesize] {$\lab$} (b);
+\draw[link] (c)--(b)--(d);}
+\end{tikzpicture}
+
+\small A spanning tree rooted at $123$. The remaining edges form the cycle\\
+$234,135,124,235,134,125,234$. Deleting the root leaves a connected graph.
+\end{center}
+
+\newpage
+\section{Locating a clash to second order}\label{loc}
+
+We want to move the centre of a triangular face of $\Delta$ in any
+direction in that face. To keep a clash near the moving centre, we first
+cancel the linear term in the edge inner product. A second perturbation
+will let us control the neighbours of the points we find.
+
+Fix a root $A\in\T$. For each $B\in\T$ let $V_B$ consist of the vectors in
+$\R^5$ supported on $B$ with coordinate sum zero. Every $\sigma_A\in V_A$
+of Euclidean norm at most one extends to vectors $\sigma_B\in V_B$ with
+\[
+ |\sigma_{B,i}|\le3,\qquad
+ \sigma_{B,i}+\sigma_{C,i}=0
+ \quad\text{if }B\cap C=\{i\}.
+\]
+Indeed these are signed flows on $P$ with zero net flow. Fix the three
+flows at $A$. In $P-A$, connected by the diagram and relabelling, pass
+the three imbalances along a spanning tree to a common vertex. They sum
+to zero and each tree edge carries a signed sum of at most three terms.
+
+Set $M=10^8$. Choose any continuous maps $h_B\colon K\to V_B$ with
+$\|h_B\|_\infty\le M$ coordinatewise. Let $\chi_B$ be one for
+$\|u-p_B\|_\infty\le1/100$, zero from $2/100$ onwards and linear in
+that distance in between. Their supports are disjoint. Put
+\[
+ f=u+\sum_{B\in\T}\chi_B(t\sigma_B+t^2h_B).
+\]
+For all sufficiently small $t>0$, any clash $xy$ with common maximum at
+$i$ has $u(x),u(y)$ within $1/100$ in sup norm of $p_B,p_C$ respectively,
+where $B\cap C=\{i\}$. Otherwise take a sequence $t\to0$, fix $i$ along
+a subsequence and let the two scores converge in $\Delta$. Since
+$\|f-u\|_\infty\le3t+Mt^2$, the limits share a maximum and have inner
+product at most $1/9$, contradicting Lemma~\ref{tie}. The scale is uniform
+in all the choices.
+
+\paragraph{The second-order estimate.}
+
+Write $e_x=\sum_{k\notin B}u_k(x)$ and define $e_y$ using $C$. Thus
+$a=f_i(x)-(1-e_x)/3$ and $b=f_i(y)-(1-e_y)/3$ are nonnegative, by
+comparison with the respective means. Write
+\[
+ U=1/3-t\sigma_{B,i}-t^2 h_{B,i}(x),\qquad
+ V=1/3-t\sigma_{C,i}-t^2 h_{C,i}(y).
+\]
+Then $u_i(x)u_i(y)=UV+(a-e_x/3)u_i(y)+U(b-e_y/3)$. The linear terms
+in $UV$ cancel. With $Mt\le1$ we have $|t\sigma_{B,i}+t^2h_{B,i}(x)|\le4t$
+and likewise at $y$. Thus
+\[
+ UV\ge\frac19-t^2\left(16+\frac{h_{B,i}(x)+h_{C,i}(y)}3\right).
+\]
+Both $U$ and $u_i(y)$ lie in $[1/4,1/2]$. The four
+other coordinates contribute at least $(e_x+e_y)/4$, since each outside
+mass is paired with entries of size at least $1/4$. Hence $J(u)\le1/9$ gives
+\begin{equation}\label{ineq}
+ \frac{a+b}{4}+\frac{e_x+e_y}{12}
+ \le t^2\left(16+\frac{h_{B,i}(x)+h_{C,i}(y)}{3}\right).
+\end{equation}
+Set $C_0=1000(1+M)$ and $Q_B=\{x:\|u(x)-p_B+t\sigma_B\|_\infty\le C_0t^2\}$.
+Every clash satisfies
+\begin{equation}\label{pin}
+ x\in Q_B,\qquad y\in Q_C,\qquad h_{B,i}(x)+h_{C,i}(y)\ge-48.
+\end{equation}
+Indeed the three entries of $f(x)$ on $B$ deviate from their mean by
+between $-2a$ and $a$, so the error is at most $2a+e_x+Mt^2<C_0t^2$
+by \eqref{ineq}. The same holds at $y$. The compact sets $Q_B$ are
+pairwise disjoint for small $t$ and independent of the choice of $h$.
+
+\newpage
+\section{Forcing three paths from a common point}\label{force}
+
+For each $i\in A$ let $B_i$ be the unique neighbour of $A$ in $P$ with
+edge label $i$. For each such $B=B_i$ define
+\begin{align*}
+ P_B&=\{y\in Q_B:y\sim z\text{ for some }z\in Q_C,\ C\sim_P B,\ C\ne A\},\\
+ D_i&=\{x\in Q_A:x\sim y\text{ for some }y\in P_{B_i}\}.
+\end{align*}
+These sets are compact by projection of compact relations. The second step
+$y\sim z$ will exclude dependence of three directions in the next section.
+
+\begin{lemma}\label{triple}
+For each allowed choice of the flows and each sufficiently small $t>0$,
+the three sets $D_i$, $i\in A$, have a common point.
+\end{lemma}
+
+\begin{proof}
+If their intersection is empty, there are continuous nonnegative functions
+$\phi_i$ on $K$, summing to one, with $\phi_i=0$ on $D_i$. Normalise the
+distances to the three sets by their sum, using one for an empty set.
+We construct $h$ so that no edge can satisfy \eqref{pin} with its required
+labels. All entries outside the indicated triple are zero.
+
+\paragraph{At the root.}
+Take $T=10^7$ and put $h_{A,i}=T(3\phi_i-1)$ for $i\in A$. This favours
+labels for which the root point has no two-step path of the specified kind.
+
+\paragraph{Away from the root.}
+Choose a spanning tree of $P$ rooted at $A$. At a vertex of depth
+$\ell\ge1$, start with the constant vector having $2L_\ell$ on the
+label leading to its parent and $-L_\ell$ on each other label, where
+$L_\ell=64\cdot3^{9-\ell}$. All entries have absolute value below $10^6$.
+For any edge of $P$ avoiding $A$ the sum on its label is at most $-64$.
+On a tree edge it is $2L_\ell-L_{\ell-1}=-L_\ell$ with $\ell$ the child's
+depth. On any other edge both entries are negative and at most $-64$.
+
+\paragraph{At a neighbour $B=B_i$ of the root.}
+Define
+\[
+ F_B=\{y\in Q_B:y\sim x\text{ for some }x\in Q_A
+                         \text{ with }\phi_i(x)\ge1/6\}.
+\]
+It is compact and disjoint from $P_B$, since a common point would put
+such an $x$ in $D_i$. Interpolate continuously between the initial vector
+and the vector having $-3T$ at $i$ and $3T/2$ on each other label.
+Weight the latter by
+$\dist(y,P_B)/(\dist(y,P_B)+\dist(y,F_B))$, so the initial value stays on
+$P_B$ and the new value holds on $F_B$. If either set is empty choose
+a constant weight meeting the remaining condition. Every $h_B$ takes
+values in $V_B$ and has entries bounded by $3T<M$.
+
+\paragraph{Checking the edges.}
+On an edge between $Q_B$ and $Q_C$ for adjacent nonroot types, any end
+subject to interpolation belongs to its corresponding $P_B$ or $P_C$.
+Thus the sum stays at most $-64$. For $x\in Q_A$, $y\in Q_{B_i}$ with
+$x\sim y$ and $\phi_i(x)\ge1/6$, we have $y\in F_{B_i}$, making the sum
+at most $2T-3T=-T$. Otherwise $\phi_i(x)<1/6$ and the sum is at most
+$-T/2+10^6$. All these bounds contradict \eqref{pin}, yet $f$ must have
+a clash.
+\end{proof}
+
+Consequently there is one $x\in Q_A$ with three neighbours $y_j$ of
+distinct neighbouring types, each with a further neighbour $z_j$ of
+type different from $A$. The score distance between points of different
+types is at least $1/3-2(3t+C_0t^2)>1/4$ for small $t$.
+
+\newpage
+\section{Three independent directions leave one parameter}\label{rank}
+
+Write $D_\gamma$ for the set of points $x\in K$ with witnesses
+$y_j,z_j\in K$, $1\le j\le3$, satisfying
+\begin{equation}\label{geo}
+ x\sim y_j,\qquad y_j\sim z_j,\qquad
+ |y_j-y_k|\ge\gamma\ \ (j\ne k),\qquad |z_j-x|\ge\gamma.
+\end{equation}
+These are purely geometric conditions. By the score separation above
+and uniform continuity of $u$, there is a \emph{fixed} $0<\gamma\le1$
+such that the points $x$ found in Section~\ref{force} lie in $D_\gamma$
+for every flow and every sufficiently small scale. If $u$ is
+$L$-Lipschitz with $L\ge1$, we can take $\gamma=1/(4L)$.
+
+\begin{lemma}\label{curve}
+The set $D_\gamma$ is a finite union of Lipschitz images of bounded
+subsets of the real line.
+\end{lemma}
+\begin{proof}
+Put $n_j=y_j-x$. These unit vectors are distinct and pairwise have inner
+product at least $1/2$ by the diameter bound. If linearly dependent,
+one would be a positive combination of the other two. Indeed no two
+are proportional, and a dependence must have both signs. Suppose
+$n_j=\alpha n_k+\beta n_\ell$ with $\alpha,\beta>0$. The strict triangle
+inequality gives $\alpha+\beta>1$. For $w=z_j-x$ the distances to
+$y_j,y_k,y_\ell$ give
+\[
+ w\cdot n_j=|w|^2/2,\qquad
+ w\cdot n_k,\ w\cdot n_\ell\ge |w|^2/2>0,
+\]
+a contradiction. This is where each of the further neighbours is used.
+
+The witness tuples form a compact subset of $K^7$. Unless empty, they
+give a uniform positive lower bound $\kappa$ for the third singular
+value of the matrix with rows $n_j$. Cover the tuples by finitely many
+compact patches. On each patch the three directions differ from the
+corresponding directions $n_j^0$ of a representative tuple by at most
+$\kappa/(4\sqrt3)$. Such patches follow by taking closures in a sufficiently
+fine finite open cover.
+
+Take two tuples in one patch, with roots $x,x'$ and directions $n_j,n'_j$.
+Write $v=x'-x$. The cross distances $|x'-y_j|,|x-y'_j|\le1$ yield
+\begin{equation}\label{cross}
+ n_j\cdot v\ge |v|^2/2,\qquad n'_j\cdot v\le-|v|^2/2.
+\end{equation}
+Consequently $|n_j^0\cdot v|\le\kappa |v|/(4\sqrt3)$.
+For the matrix $N$ with rows $n_j^0$ we get
+\[
+ |Nv|\le\kappa |v|/4,\qquad
+ |\operatorname{proj}_{(\ker N)^\perp}v|\le |v|/4.
+\]
+Projection onto $\ker N$ therefore preserves at least half of each
+distance between roots in the patch. This kernel is a line because the
+ambient dimension is four. The inverse projection on the projected
+root set is $2$-Lipschitz, as claimed.
+\end{proof}
+
+\paragraph{A disk of target scores.}
+Put $H=\sqrt5\,C_0$. Each point $q$ of the disk
+\[
+ q\in p_A+V_A,\qquad |q-p_A|\le t
+\]
+can be written as $p_A-t\sigma_A$ with $|\sigma_A|\le1$. Extend this
+flow and apply Lemma~\ref{triple}. The resulting $x\in Q_A\cap D_\gamma$
+satisfies $|u(x)-q|\le Ht^2$. This holds for every sufficiently small
+$t>0$, with the same set $D_\gamma$.
+
+\newpage
+\section{Each scale requires a fixed length}\label{length}
+
+By Lemma~\ref{curve} and the Lipschitz assumption on $u$, the set
+$u(D_\gamma)$ is covered by finitely many Lipschitz images of bounded
+subsets of $\R$. Let $G\ge1$ bound their Lipschitz constants.
+A single disk of radius $t$ might well be approximated to accuracy
+$Ht^2$ by a curve of bounded length. We will use disjoint annuli to
+show that no fixed collection of curves works at all scales.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.32]
+\fill[fill=shade,even odd rule] (0,0) circle (1.63) (0,0) circle (.815);
+\draw[link] (0,0) circle (1.63) (0,0) circle (.815);
+\draw[link] (0,0) circle (.4075) (0,0) circle (.20375);
+\fill[link] (0,0) circle (.035) ;
+\draw[link] (0,0)--(-140:2.1) node[left] {$p_A$};
+\draw[link] (0,0)--(125:1.63) node[midway,above right] {$t$};
+\draw[markclr,thick] (1.12,-.102) rectangle (1.324,.102);
+\draw[markclr,thin] (1.324,.102)--(3.4,1.25) (1.324,-.102)--(3.4,-1.25);
+\draw[markclr,thick] (3.4,-1.25) rectangle (5.9,1.25);
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{
+ \fill[link] (3.4+.5*\i,-1.25+.5*\j) circle (.029);}}
+\draw[<->] (3.4,1.45)--(5.9,1.45) node[midway,fill=white] {$t/8$};
+\draw[<->] (5.4,-1.45)--(5.9,-1.45) node[right] {$8Ht^2$};
+\end{tikzpicture}
+
+\small The annuli at $t$ and $t/4$, with an enlarged grid in the outer one.
+\end{center}
+
+\paragraph{Within a scale.}
+In $p_A+V_A$ take a square of side $t/8$ with centre at distance $3t/4$
+from $p_A$. It lies in the annulus of radii $t/2$ and $t$. Starting at a
+corner, lay down a square grid of spacing $8Ht^2$. There are at least
+$ct^{-2}$ grid points, where $c=(64H)^{-2}$. For each grid point $q$,
+choose $u(x)$ as above within $Ht^2$ of $q$ and a parameter producing
+$u(x)$ on one of the curves. The chosen scores are at least $6Ht^2$ apart.
+
+On each parameter line, put an interval of radius $Ht^2/G$ about each
+chosen parameter. These intervals are disjoint on that line since their
+centres are at least $6Ht^2/G$ apart. The intervals may extend outside
+the parameter domains. Summing over all lines, this scale alone takes
+length at least $2cH/G$.
+
+\paragraph{Between scales.}
+Use $t=t_0\,4^{-j}$, $j=0,1,\dots$, with $t_0>0$ sufficiently small.
+If intervals on the same line from scales $s\le t/4$ and $t$ meet,
+the corresponding scores differ by at most $H(t^2+s^2)$. The two grid
+points then differ by at most $2H(t^2+s^2)$, yet the difference in
+their radii is at least $t/4$. This is impossible for $t_0<2/(17H)$.
+
+All intervals fit in a finite family of bounded intervals enlarged by
+$Ht_0^2/G$ at either end. The infinitely many scales require infinite length. This proves Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Regularity at equality.}
+The proof requires only continuity of $u$ and a covering of each
+$u(D_\gamma)$ by finitely many Lipschitz images of bounded real sets.
+For instance, it suffices that $u$ be continuous on $K$ and Lipschitz on each $D_\gamma$,
+with constants allowed to depend on $\gamma$. The argument leaves open
+whether continuity alone suffices at equality.
+
+\newpage
+\section{A positive margin for a fixed Lipschitz bound}\label{margin}
+
+The length argument used infinitely many scales. To control the number
+of scales needed, we can instead pack volume in the original space.
+
+\begin{theorem}\label{quant}
+There is an absolute constant $C>0$ with the following property.
+Let $K\subset\R^4$ be compact of diameter one and $L\ge1$.
+If $u\colon K\to\Delta$ is $L$-Lipschitz in Euclidean distances and
+\[
+ J(u)\le\frac19+\exp(-CL^5),
+\]
+then $K$ admits a partition as in Theorem~\ref{main}(i).
+\end{theorem}
+
+Here $L$ is measured \emph{after} scaling to diameter one.
+No optimality of the margin is claimed. To see that a score can use
+some of the extra margin, take the vertices of a regular unit
+$4$-simplex and give vertex $i$ the score
+$(1-\lambda)e_i+\lambda\mathbf1/5$, where $e_i$ is the $i$th coordinate
+vector and $\mathbf1$ is the all-ones vector. For $0\le\lambda\le1$
+we may take $L=2$. Each edge has inner product
+$(2\lambda-\lambda^2)/5$, equal to $1/9$ at $\lambda=1/3$ and just
+above it for slightly larger $\lambda$.
+
+\subsection*{How many points are forced?}
+
+Suppose that (i) fails and $J(u)\le1/9+\varepsilon$. Work at scales
+$0<t\le t_0$ with $\varepsilon\le t^2$. The localisation in
+Section~\ref{loc} still holds for an absolute $t_0>0$. Indeed the
+compactness argument takes limits of pairs of probability vectors in
+$\Delta^2$, even if the inputs vary, and the limiting inner product is
+at most $1/9$. Inequality~\eqref{ineq} gains at most $t^2$ on the right.
+Thus replace $16$ by $17$ and $-48$ by $-51$ in
+\eqref{ineq}--\eqref{pin}. The same $Q_B$ suffice since
+\[
+ 12(17+2M/3)+M<C_0.
+\]
+Under its contradiction hypothesis, the construction in the proof of
+Lemma~\ref{triple} makes every candidate sum at
+most $-64$. The lemma and its score separation therefore still hold.
+
+Fix $A$ and put $\gamma=1/(4L)$. The disk argument in
+Section~\ref{rank} and the grid in Section~\ref{length} now give
+at least $ct^{-2}$ points $x\in D_\gamma$ with
+\begin{equation}\label{pack}
+ 2t/5\le |u(x)-p_A|\le11t/10,\qquad
+ |u(x)-u(x')|\ge t^2\quad(x\ne x')
+\end{equation}
+within the scale. Here we decrease $t_0$ so that $Ht_0\le1/10$ and
+$t_0<1/10$. At the scales $t=t_0\,4^{-j}$, $j\ge0$, the scores at $t$
+differ from those at any smaller scale by at least
+$(2/5-11/40)t=t/8>t^2$. Consequently the selected points are at
+distance at least $t^2/L$ from one another within this scale and from
+every point selected at a smaller scale.
+
+The key is to assign a three-dimensional volume to each selected point,
+using the directions of its three neighbours. The extra dimension then
+allows a thickness proportional to this last separation.
+
+\newpage
+\subsection*{Packing the outward directions}
+
+For a selected $x$ choose witnesses in \eqref{geo}. Put $n_j=y_j-x$,
+$w_j=z_j-x$ and $r_j=2w_j/|w_j|^2-n_j$. The inequalities used in
+Lemma~\ref{curve} give
+\[
+ r_j\cdot n_j=0,\qquad |r_j|\le2/\gamma,\qquad
+ r_j\cdot n_k\ge1-n_j\cdot n_k\ge\gamma^2/2\quad(j\ne k).
+\]
+We bound the singular values of the matrix with rows $n_j$. The smallest
+is at least $\gamma^3/8$. Indeed, for coefficients of Euclidean norm one,
+a same-sign combination has length at least one. In the mixed case, up
+to order and overall sign, write the combination as $-a n_1+b n_2+d n_3$
+with $a,b,d\ge0$. If $b+d\ge1/2$, its inner product with $r_1$ is at
+least $\gamma^2/4$, giving the bound. Otherwise its length is at least
+$a-b-d>\sqrt3/2-1/2$.
+
+The two largest singular values are at least $1,\gamma/\sqrt2$ respectively.
+For two rows their squares are $1\pm n_1\cdot n_2$ with
+$1/2\le n_1\cdot n_2\le1-\gamma^2/2$. Adding a row only increases the
+column Gram matrix in positive semidefinite order. The product of the three
+singular values is the three-dimensional volume of
+\[
+ P_x=x-\sum_{j=1}^3[0,1]n_j,\qquad
+ \operatorname{vol}_3(P_x)\ge\gamma^4/(8\sqrt2).
+\]
+For two selected points, \eqref{cross} holds for any choice of witnesses.
+Along $x'-x$ the two parallelepipeds extend away from each other, so
+$\dist(P_x,P_{x'})\ge|x-x'|$.
+
+Thicken $P_x$ normally on each side by $t^2/(4L)$ at scale $t$.
+For $s\le t$ the two thicknesses on facing sides sum to at most
+$t^2/(2L)$, below the separation $t^2/L$. All resulting blocks are
+disjoint and lie in a ball of radius five about any fixed point of $K$,
+since $1+3+t_0^2/(4L)<5$. Each scale uses four-dimensional volume at least
+\[
+ ct^{-2}\frac{\gamma^4}{8\sqrt2}\frac{t^2}{2L}=c' L^{-5}
+\]
+for an absolute $c'>0$. This allows at most $C_1 L^5$ scales for an
+absolute $C_1$. With $\varepsilon=\exp(-CL^5)$ the count of integers
+$j\ge0$ satisfying $t_0\,4^{-j}\ge\sqrt\varepsilon$ exceeds $C_1 L^5$
+as soon as $C>2(C_1\log4-\log t_0)$, since $L\ge1$. This proves
+Theorem~\ref{quant}.\hfill$\square$
+
+\paragraph{A weaker modulus at equality.}
+Suppose $u$ is continuous, $J(u)\le1/9$, and on each $D_\gamma$ it
+satisfies $|u(x)-u(x')|\le B r\log(e/r)$ for all sufficiently small
+$r=|x-x'|>0$, with $B$ allowed to depend on $\gamma$. Uniform continuity
+again fixes $\gamma>0$ via the score separation. The distance bound at
+scale $t=t_0\,4^{-j}$ can now be replaced by $\delta_j=b t^2/(1+j)$.
+Indeed $B\delta_j\log(e/\delta_j)/t^2\to 2Bb\log4<1$ for small $b>0$,
+and $r\log(e/r)$ is increasing on $(0,1)$. Thus for large $j$ we can
+thicken by $\delta_j/4$ on each side, using at least a fixed positive
+multiple of $1/(1+j)$ in volume per scale. Divergence again proves (i).
+
+
+\newpage
+\section{Independent choices on finite samples}\label{finite}
+
+There is another way to get separation. We can dispense with regularity
+of the scores if we also test pairs whose distances are close to one.
+The assignments on different samples need not agree. The constant $L$
+now controls a bound on inner products, with no bound on how rapidly
+individual scores vary.
+
+\begin{theorem}\label{samples}
+There is an absolute constant $C>0$ with the following property.
+Take \emph{any} set $X\subset\R^4$ of diameter one, possibly nonclosed.
+Write $D(x,y)=1-|x-y|^2$ and $s(x,y)=\sqrt{D(x,y)}$.
+Fix $L\ge1$ and one row of the table
+\[
+\begin{array}{c|c|c}
+ & \psi(s) & \delta \\ \hline
+ \mathrm{I} & s & \exp(-CL^5) \\
+ \mathrm{II} & s\log(e/s) & 0
+\end{array}
+\qquad\text{with }\psi(0)=0 .
+\]
+Suppose that for every finite $F\subseteq X$ there exists a map
+$u\colon F\to\Delta$ such that for all distinct $x,y\in F$,
+\begin{equation}\label{near}
+ u(x)\cdot u(y)\le \frac19+\delta+L\psi(s(x,y)).
+\end{equation}
+Then $X$ can be partitioned into at most five parts of strictly smaller
+diameter. Conversely, given such a partition, both tests hold for some
+common $L$, even with $\delta=0$ in row~I.
+\end{theorem}
+
+Indeed both functions increase on $[0,1]$ and dominate $s$ there, so
+\eqref{near} is automatic when $s\ge8/(9L)$, including on the diagonal.
+For the converse assign to each point the basis vector of its part.
+Within a part $s$ has a uniform positive lower bound, so a sufficiently
+large $L$ works. Across parts the inner product vanishes.
+
+\paragraph{What the test permits.}
+Start with the regular simplex of Section~\ref{margin} at $\lambda=1/3$
+and add a small open ball about its barycentre. The barycentre is the
+average of the five vertices, hence has distance at most $4/5$ from
+each. Pairs involving the ball have distances uniformly below one.
+After fixing $L$ sufficiently large we may assign scores in the ball
+arbitrarily. Row~I also permits a small increase of $\lambda$.
+
+\paragraph{One sample for several scales.}
+Suppose there is no such partition. For $0<\eta<1$, take a finite
+$\eta/8$-net $F\subseteq X$, possible by boundedness. Join distinct
+net points when $D\le\eta$. A proper five-colouring would give parts
+of diameter at most $\sqrt{1-\eta}+\eta/4<1$, by assigning each point
+the colour of a net point within $\eta/8$. Hence this graph is not
+five-colourable.
+
+Choose $N$ scales $t=t_0\,4^{-j}$, $0\le j<N$, with $t_0$ an absolute
+small constant. Write $t_*$ for the least scale and require $\delta<t_*^2$.
+Take $\eta$ so small that
+\begin{equation}\label{net}
+ \delta+L\psi(\sqrt\eta)\le t_*^2.
+\end{equation}
+Further upper bounds on $\eta$ below depend only on $L$, the scales
+and absolute constants. Use the same net and the same assignment
+\eqref{near} at all these scales.
+
+\newpage
+\subsection*{From scores to three directions}
+
+Fix $A\in\T$. At scale $t$ let $v\in p_A+V_A$ be any target with
+$t/2\le|v-p_A|\le t$. Take $\sigma_A=(p_A-v)/t$.
+Sections~\ref{loc}--\ref{force}, with the replacements $17,-51$ of
+Section~\ref{margin}, apply to the net graph. They use only the existence
+of a clash for every continuous real assignment and the score bound
+$1/9+t^2$ on graph edges. Here all functions on the finite net are
+continuous, the graph has no proper five-colouring, and \eqref{net}
+gives the bound.
+
+Thus we obtain $x$ and, for $i\in A$, neighbours $y_i$ with further
+neighbours $z_i$. We have $D(x,y_i),D(y_i,z_i)\le\eta$ and
+\[
+ x\in Q_A,\quad y_i\in Q_{B_i},\quad z_i\in Q_{C_i},\qquad
+ B_i=A^c\cup\{i\},\quad C_i=B_i^c\cup\{k_i\},\quad k_i\in A^c.
+\]
+Indeed $C_i\ne A$, so its label at $B_i$ is different from $i$.
+By the definition of $Q$ and the opposite flows on label $i$,
+\begin{align}
+ |u(x)-v|&\le Ht^2,\qquad
+ u_i(y_i)=1/3+t\sigma_{A,i}+O(t^2),\label{coord}\\
+ u(y_i)&=p_{B_i}+O(t),\qquad u(z_i)=p_{C_i}+O(t).\notag
+\end{align}
+All implicit constants are absolute. For $\ell\ne i$ in $A$, both $C_i$
+and $B_\ell$ contain $k_i$ and $\ell$. Their uniform vectors have inner
+product at least $2/9$, so $u(z_i)\cdot u(y_\ell)\ge1/6$ for small $t_0$.
+Since $\delta<t_*^2\le1/36$, \eqref{near} forces
+\[
+ D(z_i,y_\ell)\ge d,\qquad d=\big(\psi^{-1}(1/(36L))\big)^2 .
+\]
+This also holds for coincident points.
+
+Take $\eta\le d/100$. Set $n_i=y_i-x$, $w_i=z_i-x$ and
+$r_i=w_i-(w_i\cdot n_i)n_i/|n_i|^2$. Then $1-\eta\le|n_i|^2\le1$,
+$1/2-\eta\le n_i\cdot n_\ell\le1$ and $|r_i|\le1$.
+Since $2w_i\cdot n_\ell=|w_i|^2+|n_\ell|^2-1+D(z_i,y_\ell)$ for every
+$\ell$, we get for $\ell\ne i$
+\[
+ 2r_i\cdot n_\ell\ge |w_i|^2-\eta+d-
+ \frac{|w_i|^2+\eta}{1-\eta}\ge d/2.
+\]
+For a Euclidean unit vector of coefficients, a same-sign combination of
+the rows $n_i$ has length at least $\sqrt{1-\eta}$. In the mixed case
+write the combination up to sign as $-a n_i+b n_k+c n_\ell$ with
+$a,b,c\ge0$. If $b+c\ge1/2$, its inner product with $r_i$ is at least
+$d/8$. Otherwise the length is at least
+$\sqrt{1-\eta}\sqrt3/2-1/2>d/8$.
+The largest singular value is at least $1/2$ by a single row.
+Both others are at least $d/8$, so the three-dimensional volume of
+\[
+ P_x=x-\sum_{i\in A}[1,2]n_i
+\]
+is at least $d^2/128$. The lower endpoint $1$ of each coefficient interval
+will let us control each of the three cross distances.
+
+\newpage
+\subsection*{Separation without regularity}
+
+For two targets $v,v'$ at scales $t,t'$ write $x,x'$ for the points
+found above. Choose closest points $p\in P_x,p'\in P_{x'}$, and put
+$r=|p'-p|$, $h=x'-x$. We have
+\[
+ 2n_i\cdot h=|h|^2+D(x',y_i)-D(x,y_i).
+\]
+Multiply by the coefficient of $n_i$ in $x-p$, sum and use the reversed
+identity for $x',p'$. All six coefficients lie in $[1,2]$. Dropping
+nonnegative terms gives
+\[
+ r|h|\ge(p'-p)\cdot h\ge |h|^2+
+                 \tfrac12\sum_{i\in A}D(x',y_i)-6\eta .
+\]
+Since $r|h|-|h|^2\le r^2/4$, each $D(x',y_i)\le r^2/2+12\eta$.
+Put $s_r=\min(1,\sqrt{r^2/2+12\eta})$. By \eqref{coord} we have
+$u_i(y_i)\ge1/4$ and $v_i u_i(y_i)=1/9+O(t^2)$, as
+$v_i=1/3-t\sigma_{A,i}$. Thus \eqref{near} and $\delta<t_*^2$ imply
+\[
+ u_i(x')\le \frac{1/9+\delta+L\psi(s_r)}{u_i(y_i)}
+           \le v_i+O(t^2)+4L\psi(s_r).
+\]
+The score $u(x')$ is within $H(t')^2$ of $v'$. The three differences
+$v'_i-v_i$ sum to zero, so an upper bound for all of them gives a lower
+bound of minus twice as much. For an absolute $C_2\ge1$,
+\begin{equation}\label{sep}
+ |v-v'|\le C_2\big(t^2+(t')^2+L\psi(s_r)\big).
+\end{equation}
+
+\paragraph{Packing.}
+Use the squares of Section~\ref{length} with grid spacing $4C_2t^2$.
+There are at least $c_0t^{-2}$ targets per scale for an absolute $c_0>0$.
+For two distinct targets let $t\ge t'$. Their distance is at least
+$4C_2t^2$, even across scales since $t/4\ge4C_2t^2$ for small $t_0$.
+Hence $L\psi(s_r)\ge2t^2$ by \eqref{sep}.
+Set $q_t=\psi^{-1}(t^2/L)$ and require $\eta\le q_{t_*}^2/48$. If
+$r\le q_t$, then $s_r\le q_t$, a contradiction. We may thicken the
+pieces normally on each side by $q_t/4$, obtaining disjoint blocks in
+a ball of radius eight centred at any point of $X$. Each scale uses
+volume at least $c_0d^2 t^{-2}q_t/256$.
+
+In row~I, $d=(36L)^{-2}$ and $q_t=t^2/L$, giving $N\le C_3 L^5$
+for an absolute $C_3$. Choose $N=\lfloor C_3 L^5\rfloor+1$.
+For $C>C_3\log16-2\log t_0$ we have
+$\delta<t_*^2=t_0^2\,16^{1-N}$, so all choices are possible, a contradiction.
+
+In row~II fix $L$. Now $d>0$ is fixed and $q_t\ge b_Lt^2/(1+j)$
+for some $b_L>0$ by the logarithmic estimate at the end of
+Section~\ref{margin}. The volume lower bounds have divergent sum.
+Since $N$ is arbitrary and the volume bound is uniform, this proves
+Theorem~\ref{samples}.\hfill$\square$
+\paragraph{Scope.}
+For a continuous score on compact $K$ with $J(u)\le1/9$, compactness
+gives an error tending to zero in the inner product bound as $s\to0$.
+The argument does not supply the rate in row~II. Neither finite sample
+test has been verified here for every input. We make no priority claim.
+
+\begin{thebibliography}{1}
+\bibitem{comp} S.~Li. \href{https://github.com/SatoriYoukai/closed-graph-threshold/blob/74f6ce5683f3e0aa24bd2b41fd71dfc333b38745/main.pdf}{\emph{A sharp inner product threshold for closed graph covers}}.
+Companion paper.
+\end{thebibliography}
+\end{document}

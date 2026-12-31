@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={The finite-size gap in probabilistic graph colouring},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathcal T}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}The finite-size gap in\\probabilistic graph colouring}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+The edge objective arose in a partition problem studied by Google Antigravity
+with Gemini 4 Neon. OpenAI Codex with GPT models developed the threshold,
+the perturbation argument and the adaptive construction, proved the rate,
+wrote this paper and conducted the internal reviews. There has been no
+independent human verification.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+Give each vertex of a finite graph a distribution on $m$ colours and
+minimise the largest probability of a clash on an edge under independent
+sampling. Among $n$-vertex graphs requiring more than $m$ colours, the
+optimum exceeds $1/\lfloor(m+1)^2/4\rfloor$ by order
+$n^{-2/\lfloor m/2\rfloor}$ for each fixed $m\ge3$.
+The lower bound forces the assigned vectors to approximate an entire
+ball about a face centre. The matching graphs use a mesh that becomes
+coarser quadratically with distance from the centre.
+\end{abstract}
+
+\section{The rate}
+
+Write $\Delta=\{x\in[0,1]^m:\sum_i x_i=1\}$. For a finite simple
+graph $G$ with at least one edge and a score $u\colon V(G)\to\Delta$,
+put $J(u)=\max_{xy\in E(G)} u(x)\cdot u(y)$. Define
+\[
+ \rho_m(G)=\min_u J(u),\qquad
+ j_m(n)=\min_{\substack{|V(G)|=n\\ \chi(G)>m}}\rho_m(G)
+ \qquad(n\ge m+1).
+\]
+The minima exist by compactness and finiteness. Fix an integer $m\ge3$ and put
+\[
+ a=\lfloor(m+1)/2\rfloor,\qquad b=\lceil(m+1)/2\rceil,\qquad
+ s=b-1=\lfloor m/2\rfloor,\qquad c=1/(ab).
+\]
+
+\begin{theorem}\label{rate}
+For fixed $m$ there are positive constants $c_m,C_m$ such that
+\[
+ c_m n^{-2/s}\le j_m(n)-c\le C_m n^{-2/s}
+ \qquad(n\ge m+1).
+\]
+For every such $n$, restricting the minimum to $\chi(G)=m+1$
+leaves its value unchanged.
+\end{theorem}
+
+For the last assertion take an induced subgraph minimal among those
+requiring more than $m$ colours. Deleting a vertex permits $m$ colours,
+so the subgraph needs exactly $m+1$. Restore the order $n$ by adding
+isolated vertices. Restricting a score and extending it arbitrarily to
+the isolates cannot increase $J$.
+
+For five colours the result reads $j_5(n)=1/9+\Theta(1/n)$.
+The qualitative limit was obtained by a uniform net in \cite[Section~3]{threshold}.
+The proof below uses second-order perturbations as in \cite{score}
+and a mesh adapted to the loss in the arithmetic--geometric mean inequality.
+The theorem concerns abstract graphs. No realisation by diameters in
+four dimensions is asserted. We give the proof in full and make no priority claim.
+
+\newpage
+\section{Moving the ties}
+
+Write $[m]=\{1,\ldots,m\}$, let $F_A$ be the face of $\Delta$ supported
+on a nonempty $A\subseteq[m]$ and let $p_A$ be its centre.
+A \emph{type} is an $a$-set or a $b$-set. In the graph $\T$ of types
+join $A$ to $A^c\cup\{i\}$ for every $i\in A$, labelling the edge by $i$.
+When $a=b$ take just one copy of each set. The edges at $A$ are in
+bijection with its elements.
+
+\begin{lemma}\label{ties}
+If $p,q\in\Delta$ have a common maximal coordinate $i$, then
+$p\cdot q\ge c$. Equality holds precisely when $p=p_A,q=p_B$ for
+an edge $AB$ of $\T$ labelled $i$.
+\end{lemma}
+\begin{proof}
+Write $0<h_1<\cdots<h_k$ for the distinct positive entries of $p$
+and set $h_0=0$. The vector $p$ is a convex combination of the
+$p_{A_j}$ with $A_j=\{\ell:p_\ell\ge h_j\}$ and weights
+$(h_j-h_{j-1})|A_j|$, by telescoping in each coordinate.
+Expand $q$ likewise. Every pair of sets $A,B$ in the two expansions
+contains $i$ in its intersection. If $r=|A\cap B|=1$, then
+$|A||B|\le ab$, with equality only at the two balanced sizes.
+For $2\le r\le m$,
+\[
+ |A||B|/r\le (m+r)^2/(4r)\le(m+2)^2/8<ab.
+\]
+Thus $p_A\cdot p_B=r/(|A||B|)\ge c$. For equality in the average,
+every pair must attain equality. But either set then uniquely determines
+the other by the given label, so both expansions have a single term.
+\end{proof}
+
+Fix a root $R$ of size $b$. We construct two families of real vectors
+$\sigma_A,h_A$ supported on $A$ with coordinate sum zero.
+The first moves the target near $p_R$ and cancels to first order across
+each edge of $\T$. The second rules out clashes away from the root.
+
+\paragraph{First order.}
+The graph $\T$ is connected. Two types of the same size differing by
+one exchange have a common neighbour, the complement of their intersection.
+If there are two sizes, every edge joins the two size classes.
+Moreover, $\T-R$ is connected. For $m=3$ this follows from the triangle.
+Otherwise take distinct $i,j\in R$ and $k\in R^c$. The neighbours
+$R^c\cup\{i\}$ and $R^c\cup\{j\}$ of $R$ are joined without $R$ via
+\[
+ (R\setminus\{i\})\cup\{k\},\quad
+ (R^c\setminus\{k\})\cup\{i,j\},\quad
+ (R\setminus\{j\})\cup\{k\}.
+\]
+Prescribe any $\sigma_R$ with $\|\sigma_R\|_2\le1$ subject to the
+support and sum conditions. Extend it so that
+$\sigma_{A,i}+\sigma_{B,i}=0$ for each edge labelled $i$.
+Indeed, prescribe both ends of the root edges and use a spanning tree
+of $\T-R$ to balance the remaining sums, setting all unused entries to
+zero. Work from the leaves inward. The last sum vanishes because
+the total is zero. Each tree edge carries a partial sum of the root entries,
+so $|\sigma_{A,i}|\le m$.
+
+\paragraph{Second order.}
+Set $D=ab+(m+1)^2+1$ and $h_R=0$. In a spanning tree of $\T$
+rooted at $R$, a vertex $A$ at depth $\ell>0$ takes
+$(|A|-1)L_\ell$ on its parent label and $-L_\ell$ on all its other
+labels, where $L_\ell=(2m)^{|\T|-\ell}D$ and $|\T|$ counts vertices.
+For an edge $AB$ avoiding $R$, with label $i$,
+\begin{equation}\label{second}
+ h_{A,i}+h_{B,i}\le-D.
+\end{equation}
+On a non-tree edge both entries are negative. On a tree edge the parent
+contributes $-2mL_\ell$ when the child has depth $\ell$.
+
+\newpage
+\section{Why many vertices are necessary}
+
+Let $\chi(G)>m$ and suppose that $J(u)\le c+t^2$ for $t>0$.
+We show that for all sufficiently small $t$, depending only on $m$,
+the score vectors come within $O_m(t^2)$ of every point in an
+$s$-dimensional ball of radius $t/b$.
+
+Choose fixed pairwise disjoint open neighbourhoods of the $p_A$ in
+$\Delta$, small enough that $0.9\le |A|p_i\le1.1$ for $i\in A$
+throughout the neighbourhood of $p_A$. For vertices with $u(x)$ there put
+\[
+ d_A=t\sigma_A+t^2h_A,\qquad f(x)=u(x)+d_A/|A|.
+\]
+Elsewhere put $f(x)=u(x)$. Take $t$ small enough that
+$|d_{A,i}|\le(m+1)t\le 0.1$ for all entries. The division by $|A|$
+allows first-order cancellation even when the two types have different sizes.
+
+Choose any maximal coordinate of $f(x)$ as the colour of $x$.
+There is a monochromatic edge $xy$, say of colour $i$. Then $u(x),u(y)$
+must lie in the neighbourhoods of types $A,B$ joined by label $i$.
+Indeed, if this failed along a sequence $t\downarrow0$, pass to a
+subsequence with fixed $i$ and both original score vectors converging.
+The changes tend uniformly to zero, so the limits have a common
+maximum and inner product at most $c$. Lemma~\ref{ties} puts them
+at the centres of just such neighbourhoods, a contradiction.
+This works even if the graph, score and prescribed root vector all vary.
+
+Write $q=|A|$, $q'=|B|$ and define
+\[
+ e_x=\sum_{j\notin A}u_j(x),\qquad r_x=qf_i(x)-(1-e_x)\ge0,
+ \qquad U=1-d_{A,i}.
+\]
+Indeed $f_i(x)$ is at least the mean on $A$. Use $e_y,r_y,V$ for
+the corresponding quantities at $y$. The common coordinate contributes
+\[
+ ab\,u_i(x)u_i(y)
+ =UV+(r_x-e_x)q'u_i(y)+U(r_y-e_y).
+\]
+Both $q'u_i(y)$ and $U$ lie in $[0.9,1.1]$. The remaining coordinates
+contribute at least $0.9(qe_x+q'e_y)$ to the scaled inner product,
+since $A^c=B\setminus\{i\}$ and $B^c=A\setminus\{i\}$.
+Using $q,q'\ge2$ and cancelling the first-order terms yields
+\begin{align*}
+ 1+ab\,t^2&\ge ab\,u(x)\cdot u(y)
+ \ge UV+0.7(r_x+r_y+e_x+e_y),\\
+ UV&\ge 1-t^2\big(h_{A,i}+h_{B,i}+(m+1)^2\big).
+\end{align*}
+By \eqref{second} the edge must involve $R$, say $A=R$.
+Since the $h$'s are bounded in terms of $m$, we get $r_x+e_x=O_m(t^2)$.
+On $R$ the entries $bf_j(x)$ average $1-e_x$ and exceed that average
+by at most $r_x$, so each falls short by at most $(b-1)r_x$.
+Consequently
+\[
+ \|u(x)-(p_R-t\sigma_R/b)\|_2\le C t^2
+\]
+for a constant $C$ depending only on $m$.
+
+As $\sigma_R$ runs over its unit ball, the targets fill the stated ball
+in the affine hull of $F_R$. Project the $n$ scores to that affine hull.
+Comparing volumes gives $n(Ct^2)^s\ge(t/b)^s$.
+Letting $t$ tend to zero first excludes $J(u)\le c$.
+Taking $t=\sqrt{J(u)-c}$ then proves the lower bound of
+Theorem~\ref{rate} whenever this gap is small. Larger gaps satisfy it
+after reducing the constant.
+
+\newpage
+\section{A matching construction}
+
+Take $\varepsilon>0$ small enough that $c+\varepsilon<1/m$ and
+$ab\varepsilon\le1$. For each type $A$ choose a finite $Y_A\subset F_A$
+so that every $z\in F_A$ has a point of $Y_A$ within distance
+\[
+ \delta_A(z)=\kappa\big(\varepsilon+\|z-p_A\|_2^2\big),
+ \qquad \kappa=1/(40m^2).
+\]
+In dimension $d=|A|-1$, the ball of radius $\sqrt\varepsilon$ about
+$p_A$ needs $O_m(\varepsilon^{-d/2})$ points at mesh $\kappa\varepsilon$.
+On the annulus of radii $r,2r$, with $r=2^j\sqrt\varepsilon$ and $j\ge0$,
+mesh $\kappa r^2$ requires $O_m(r^{-d})$ points.
+Indeed, take a maximal separated set on each piece of the face and
+compare volumes of disjoint balls of half the mesh in its affine hull.
+The geometric sum gives $|Y_A|=O_m(\varepsilon^{-d/2})$.
+
+Take the union of the nets together with $e_1,\ldots,e_m$ and join points
+of inner product at most $c+\varepsilon$. There are no loops since
+$\|z\|_2^2\ge1/m$. The identity score gives $J\le c+\varepsilon$.
+Suppose there is an $m$-colouring. The vertices $e_i$ form a clique,
+so give $e_i$ colour $i$. At $z\in F_A$ record all colours of points of
+$Y_A$ within $\delta_A(z)$. Each colour region is closed by finiteness
+and continuity. Since $\|z-p_A\|_2^2=\|z\|_2^2-1/|A|$,
+we have $\delta_A(z)<\kappa<c$. If $z_i=0$, every such point has $i$th coordinate
+at most $\delta_A(z)<c$ and is adjacent to $e_i$.
+Thus recorded colours belong to $\supp z$.
+
+By the closed KKM lemma \cite[\S2]{KKM}, some $z_A\in F_A$ records
+all colours in $A$. Indeed each colour in $A$ occurs at its own vertex.
+If there were no common point, the distances to those closed regions,
+normalised by their sum, would give a continuous map of $F_A$ to
+itself turning some positive coordinate to zero at every point,
+contrary to Brouwer's fixed point theorem.
+
+Write $\delta_A=\delta_A(z_A)$ and $r_A=\|z_A-p_A\|_2$.
+For each edge $AB$ of $\T$ labelled $i$, the corresponding two net
+points of colour $i$ have inner product above $c+\varepsilon$,
+even if they coincide. Only coordinate $i$ contributes. Thus
+\begin{equation}\label{log}
+ \log\big(|A|(z_{A,i}+\delta_A)\big)+
+ \log\big(|B|(z_{B,i}+\delta_B)\big)>\log(1+ab\varepsilon).
+\end{equation}
+For $0<w\le2m$, Taylor's theorem gives
+$\log w\le w-1-(w-1)^2/(8m^2)$. Hence for $q=|A|$,
+\[
+ \sum_{i\in A}\log\big(q(z_{A,i}+\delta_A)\big)
+ \le q^2\delta_A-\frac{q^2r_A^2}{8m^2}\le q^2\kappa\varepsilon.
+\]
+Here the cross term in the sum of squares vanishes since
+$\sum_{i\in A}(z_{A,i}-1/q)=0$. Sum \eqref{log} over unordered edges.
+Each label at each type occurs once. Dividing by the number of edges,
+the left side is at most $(a+b)\kappa\varepsilon$ since
+$\sum_A |A|^2=\sum_{AB\in E(\T)}(|A|+|B|)$.
+The right side is at least $ab\varepsilon/2$, a contradiction.
+
+Thus the graph needs more than $m$ colours and has at most
+$C'\varepsilon^{-s/2}$ vertices. Set $\varepsilon=(C'/n)^{2/s}$
+for large $n$ and add isolates to reach $n$. Increasing the upper
+constant handles the remaining finitely many $n$ and completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{KKM} B.~Knaster, C.~Kuratowski and S.~Mazurkiewicz.
+\href{https://doi.org/10.4064/fm-14-1-132-137}{Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe}.
+Fund. Math. \textbf{14} (1929), 132--137.
+\bibitem{threshold} S.~Li.
+\href{https://github.com/SatoriYoukai/closed-graph-threshold/blob/74f6ce5683f3e0aa24bd2b41fd71dfc333b38745/main.pdf}{A sharp inner product threshold for closed graph covers}.
+Companion paper.
+\bibitem{score} S.~Li. Lipschitz scores for diameter partitions in four dimensions.
+Companion paper.
+\end{thebibliography}
+\end{document}
