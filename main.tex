@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,tikz}
+\definecolor{link}{RGB}{13,72,120}
+\usepackage[colorlinks=true,allcolors=link]{hyperref}
+\hypersetup{pdftitle={A sharp inner product threshold for closed graph covers},pdfauthor={Siyuan Li}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\U}[1]{p_{#1}}
+\newcommand{\face}[1]{\Delta_{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\title{\vspace{-1.8em}A sharp inner product threshold\\for closed graph covers}
+\author{Siyuan Li\thanks{Siyuan Li organised the project and set its goals and review criteria.
+Google Antigravity with Gemini 4 Neon proposed minimising the largest edge inner product
+of continuous probability vectors in a partition problem. OpenAI Codex with GPT models
+derived the sharp bound, the examples and the dimension theorem, wrote this paper and
+conducted the internal reviews. There has been no independent human verification.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.1em}
+\begin{abstract}
+Assign each vertex a probability distribution on $m$ colours. The inner product
+on an edge is the probability of a clash under independent sampling.
+For a closed graph on a compact metric space and $m\ge3$, we show that a
+continuous assignment keeping every clash probability below
+$1/\lfloor(m+1)^2/4\rfloor$ is equivalent to a cover by $m$ closed
+independent sets. At equality an ordinary $m$-colouring still exists, but
+one more closed set can be necessary and always suffices. For a sharp
+example on a simplex skeleton the least Euclidean dimension in which a
+continuous map can send its edges to unit distances is $m+1$.
+\end{abstract}
+
+\section{The threshold}
+
+Let $G=(X,E)$, where $X$ is a compact metric space and $E\subset X^2$
+is closed, symmetric and disjoint from the diagonal. Write $\chi(G)$ for
+the ordinary chromatic number and $\chi_{\rm cl}(G)$ for the least number of
+closed independent sets covering $X$. These sets may overlap. A
+\emph{score} is a continuous map $u\colon X\to\Delta$, where
+$\Delta=\{p\in[0,1]^m:\sum_i p_i=1\}$. Put
+\[
+ J(u)=\max_{(x,y)\in E}u(x)\cdot u(y),\qquad
+ \rho_m(G)=\inf_u J(u),
+\]
+taking $J=0$ for an empty edge set. For the rest of the paper let
+\[
+ m\ge3,\qquad a=\lfloor(m+1)/2\rfloor,\qquad
+ b=\lceil(m+1)/2\rceil,\qquad c=1/(ab).
+\]
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}
+\item[(i)] $\chi_{\rm cl}(G)\le m$ if and only if some score has $J<c$.
+In that case a score with $J=0$ exists.
+\item[(ii)] A score with $J\le c$ gives $\chi(G)\le m$ and $\chi_{\rm cl}(G)\le m+1$.
+A single graph attains both bounds and has $\rho_m(G)=c$, attained by a score.
+\item[(iii)] Every finite graph with $\chi(G)>m$ has $\rho_m(G)>c$.
+Even among finite graphs with $\chi(G)=m+1$, the infimum of $\rho_m$ is $c$.
+\end{enumerate}
+\end{theorem}
+
+For example, five colours give $c=1/9$. At this value a tie between
+maximal coordinates can force a sixth closed set. Section~\ref{geometry}
+explains why the example cannot directly yield a four-dimensional
+diameter graph.
+
+\newpage
+\section{What can happen at a tie?}\label{tie}
+
+For nonempty $A\subseteq[m]=\{1,\ldots,m\}$ let $\U A$ be uniform on $A$.
+
+\begin{lemma}\label{common}
+If $p,q\in\Delta$ have a common maximal coordinate $i$, then
+$p\cdot q\ge c$. Equality holds exactly for $p=\U A$, $q=\U B$
+with $A\cap B=\{i\}$ and $|A|,|B|$ equal to $a,b$ in either order.
+\end{lemma}
+
+\begin{proof}
+List the distinct positive coordinates of $p$ as $h_1<\cdots<h_s$.
+With $h_0=0$ and $A_j=\{k:p_k\ge h_j\}$ we have
+\[
+ p=\sum_{j=1}^s (h_j-h_{j-1})|A_j|\,\U{A_j}.
+\]
+Each coordinate telescopes, and summing coordinates gives total weight one.
+Every $A_j$ contains $i$. Expand $q$ likewise. For any two resulting
+sets $A,B$, put $r=|A\cap B|\ge1$. Then $\U A\cdot\U B=r/(|A||B|)$.
+If $r=1$, the sizes sum to at most $m+1$, so their product is at most
+$ab$, with equality only for the stated sizes. For $2\le r\le m$,
+\[
+ \frac{|A||B|}{r}\le\frac{(m+r)^2}{4r}
+ \le\frac{(m+2)^2}{8}<\frac{m^2+2m}{4}\le ab,
+\]
+since the second expression decreases on $[2,m]$. If the average equals
+$c$, every pair attains equality. Fixing $A$ forces $B=A^c\cup\{i\}$,
+and conversely. Thus each expansion has just one set.
+\end{proof}
+
+\paragraph{Strict inequality.}
+If $J<c$, take all closed regions where a given coordinate is maximal,
+retaining every tie. The lemma makes each independent. Conversely, thicken
+each member $F$ of a closed $m$-cover to an independent open set $U$,
+using compactness and $F^2\cap E=\varnothing$. Use the distances to
+$X\setminus U$ as coordinates and normalise their sum to one. Adjacent
+scores have disjoint supports, so $J=0$. If any $U=X$, a constant score
+suffices.
+
+\paragraph{Ordinary colours at equality.}
+Take the finite simple graph whose vertices are all sets of size $a$ or $b$,
+using each set once. Join $A$ to $A^c\cup\{i\}$ for each $i\in A$.
+Every vertex has degree at least two. In each component choose a cycle,
+let its vertices choose their successors and let every other vertex choose
+a neighbour closer to the cycle. No two vertices choose each other.
+Colour $\U A$ by the element shared with its chosen neighbour.
+Give all other scores any maximal coordinate. A clash when $J\le c$
+would force two vertices to choose each other by Lemma~\ref{common}.
+
+\paragraph{One extra closed set.}
+On $\Delta$ join $p,q$ when $p\cdot q\le c$. The centres $\U A$ above
+with $1\notin A$ form an independent set. Indeed $2a>m-1$, so any two supports meet
+and equality in the lemma requires their union to be $[m]$.
+Enclose them in an open set $U$ with independent closure, and use
+$\overline U$ as one colour. On $\Delta\setminus U$ use closed maximal
+regions after replacing $p_1$ by $(1-\varepsilon)p_1$.
+For $0<\varepsilon<1$ a win by coordinate~1
+forces an original strict maximum, so it cannot clash. If some other
+coordinate clashed for arbitrarily small $\varepsilon$, a convergent
+subsequence would give an adjacent pair outside $U$ with that common
+maximum. The two supports in the lemma would both contain~1,
+contradicting their unique intersection. Pull the cover back by $u$.
+
+\newpage
+\section{The example and its finite approximations}\label{sharp}
+
+For $A\subseteq[m]$ write $\face A=\{x\in\Delta:\supp x\subseteq A\}$.
+Use the compact space
+\[
+ Y=\bigcup_{|B|=b}\face B.
+\]
+Join points in $Y$ when their inner product is at most $c$.
+This defines a closed graph without loops since
+$\|x\|^2\ge1/m>c$ by $ab-m=(a-1)(b-1)>0$. Its identity score has $J\le c$.
+We prove that even the following two families of edges suffice to exclude a
+closed $m$-cover. Denote the graph on $Y$ retaining just these edges by $H$.
+\begin{enumerate}
+\item[(I)] Join $e_i$ to every $x\in Y$ with $x_i=0$.
+\item[(II)] For $|A|=a$, $|B|=b$, $A\cap B=\{i\}$, join
+$x\in\face A$ to $y\in\face B$ whenever $x_i y_i\le c$.
+\end{enumerate}
+All these relations are taken symmetrically and their finite union is closed.
+A point of a face may lie on its boundary.
+
+\subsection*{A product over faces}
+
+Suppose $m$ closed independent sets cover $H$. The vertices $e_i$
+form a clique, so each carries exactly one colour, say $i$. By (I)
+every colour at $x$ belongs to $\supp x$. Hence each face $\face A$
+of size $a$ or $b$ contains a point $z_A$ carrying \emph{every} colour
+in $A$. This is the closed Knaster--Kuratowski--Mazurkiewicz lemma
+\cite[\S2]{KKM}.
+Indeed, otherwise the distances on that face to the corresponding closed
+colour sets restricted to it, normalised by their sum, give a continuous
+self-map. Each set contains its vertex and the sum is positive.
+At every point some positive coordinate becomes zero, contradicting
+Brouwer's fixed point theorem.
+
+For every ordered pair $(A,B)$ in (II) the points $z_A,z_B$ share colour
+$i=i(A,B)$, so $(z_A)_i(z_B)_i>c$. Fix $A$. Each $i\in A$ occurs just
+once, paired with $B=A^c\cup\{i\}$. The same holds with the roles
+reversed, even if $a=b$. There are $N=a\binom ma=b\binom mb$ ordered
+pairs. The arithmetic--geometric mean inequality on each face gives
+\[
+ c^N<\prod_{(A,B)} (z_A)_i(z_B)_i
+   =\prod_{|A|=a}\prod_{i\in A}(z_A)_i
+    \prod_{|B|=b}\prod_{i\in B}(z_B)_i
+   \le a^{-N}b^{-N}=c^N.
+\]
+This contradiction proves sharpness for $H$ and for the full graph on $Y$.
+
+\subsection*{Why the finite infimum is not attained}
+
+For finite graphs the score space is compact, so (ii) gives the strict
+lower bound in (iii). For $0<\eta<1/m-c$ choose a finite Euclidean
+$\eta/2$-net in $Y$. Join net points with inner product at most $c+\eta$.
+If the net admitted $m$ colours, take for each colour the union in $Y$ of
+the closed $\eta/2$-balls about its points. Moving $x,y$ to their centres
+$s,t$ changes their inner product by at most
+$\|s-x\|\|t\|+\|x\|\|t-y\|\le\eta$. Thus an edge of $H$ requires adjacent
+centres, which cannot coincide. This would give a closed $m$-cover of $H$.
+Conversely, each nonempty class of the closed $(m+1)$-cover of $\Delta$
+above has minimum pairwise inner product strictly above $c$ by compactness.
+Hence for small $\eta$ the net has exactly $m+1$ colours and its identity
+score has $J\le c+\eta$. This proves Theorem~\ref{main}.
+
+\newpage
+\section{How many dimensions do the edges require?}\label{geometry}
+
+\begin{theorem}\label{dimension}
+Let $H'$ be any graph on $Y$ containing $H$ and contained in the graph
+given by $x\cdot y\le c$. The least $d$ admitting a continuous
+$F\colon Y\to\R^d$ with $\|F(x)-F(y)\|=1$ on every edge of $H'$ is $m+1$.
+The same minimum holds if the image must also have diameter one.
+\end{theorem}
+
+We allow coincidences and additional unit distances on nonedges.
+For the upper bound, take the closed $(m+1)$-cover of $\Delta$ from
+Section~\ref{tie} and form a score $g$ with $m+1$ coordinates and zero
+edge inner products as there. The map
+\[
+ F(x)=\frac{g(x)}{\sqrt{2}\,\|g(x)\|}
+\]
+has nonnegative coordinates and constant norm $1/\sqrt2$.
+All distances are at most one and edges give equality.
+
+For the lower bound suppose $F\colon Y\to\R^m$ is continuous
+and takes all edges of $H$ to unit distances. The points $v_i=F(e_i)$
+form a regular simplex. Call the segment $[e_i,e_j]$ a \emph{side} $ij$.
+For $S\subseteq Y$ write $V(S)$ for the span of differences of points of
+$F(S)$. We use two observations throughout.
+\begin{itemize}
+\item If all pairs between $S$ and $T$ are edges, then $V(S)\perp V(T)$.
+This follows by alternating the four squared distances between two
+points of each image.
+\item Every interval on a side with nonconstant image has
+$\dim V\ge2$. Its image is connected and lies on the unit sphere about
+any $v_k$ off the side by (I). A line meets that sphere at most twice.
+\end{itemize}
+
+\subsection*{Three colours}
+
+On each side choose an interior point away from its midpoint where the
+restriction of $F$ to the side is not locally constant. In fact each side
+has at least two interior points of nonconstancy in this sense.
+Otherwise it would be constant on each of two open subintervals separated
+by at most one point, hence constant throughout by continuity.
+
+For each vertex of the triangle multiply the coordinates at this vertex of
+the two points chosen on its incident sides. The product over the three
+vertices is the product over the sides of $t(1-t)$, where $t$ is the chosen
+parameter on a side. It is strictly less than $(1/4)^3$. At some vertex
+the product is therefore below $c=1/4$. By (II), sufficiently small open
+intervals about the two chosen points have all cross pairs adjacent.
+Their two difference spaces have dimension at least two and are
+orthogonal, impossible in $\R^3$.
+
+\subsection*{Four colours}
+
+Opposite sides have all cross pairs adjacent. For example, in (II) take
+$A=\{1,2\}$ and $B=\{1,3,4\}$ and use that points on side $34$ have
+first coordinate zero. Thus the spaces $V_{ik}=V([e_i,e_k])$ for
+opposite sides are orthogonal complements of dimension two.
+Any subinterval with nonconstant image already spans the same
+difference space as the whole side.
+
+Two sides $ik,i\ell$ meeting at $i$ have different spaces.
+Indeed $v_i-v_k$ is not orthogonal to $v_k-v_j$ for the fourth
+index $j$, whereas $V_{i\ell}$ is orthogonal to $V_{kj}$.
+
+On each side $ik$ choose two distinct interior points where $F$ is
+not locally constant along it. Write the point nearer $e_i$ as
+$(1-\lambda_{ki})e_i+\lambda_{ki}e_k$. Then
+$\lambda_{ki}+\lambda_{ik}<1$, so
+$1/\lambda_{ki}+1/\lambda_{ik}>4$. Summing over the six sides, choose $i$
+with
+\[
+ L=\sum_{k\ne i}\frac1{6\lambda_{ki}}>1.
+\]
+On the opposite face take $y_i=0$ and $y_k=1/(6L\lambda_{ki})$
+for $k\ne i$. Around each chosen parameter $\lambda_{ki}$ fix a small
+open interval $I_k$ on side $ik$ where $t y_k<1/6=c$.
+
+\newpage
+\noindent\begin{minipage}[c]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=10mm,y=10mm,font=\small]
+\coordinate (i) at (3.3,3.55);
+\coordinate (j) at (2.45,1.64);
+\coordinate (k) at (0,0);
+\coordinate (l) at (6.4,0);
+\coordinate (y) at (2.95,.547);
+\fill[link!8] (k)--(j)--(l)--cycle;
+\draw[black!55] (i)--(k)--(l)--cycle;
+\draw[black!55,dashed] (i)--(j) (k)--(j)--(l);
+\draw[link,line width=2.4pt,line cap=round] (2.31,2.485)--(1.815,1.9525)
+  (4.23,2.485)--(4.695,1.9525);
+\node[text=link] at (1.72,2.4) {$I_k$};
+\node[text=link] at (4.87,2.4) {$I_\ell$};
+\draw[red!65!black,very thick] (j)--(y);
+\foreach \v/\p/\lab in {i/above/i,j/left/j,k/below/k,l/below/\ell}
+  \fill (\v) circle (1.5pt) node[\p] {$e_{\lab}$};
+\fill[red!65!black] (y) circle (1.8pt) node[right] {$y$};
+\fill[red!65!black] (2.7,1.093) circle (1.5pt) node[right] {$x$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+\small\textbf{Four colours.} The shaded triangle is the face opposite
+$e_i$. As $x$ runs from $e_j$ to $y$, the coordinates $x_k$ and $x_\ell$
+increase from zero. Their values at $y$ bound the products in (II)
+along the entire segment, for both marked intervals.
+\end{minipage}
+\par\medskip
+
+Now fix any $j\ne i$. Every $x\in[e_j,y]$ satisfies $x_k\le y_k$
+for both indices $k\notin\{i,j\}$. By (II) with $A=\{i,k\}$ and
+$B=[4]\setminus\{i\}$, all such $x$ are adjacent to all points of both intervals.
+The corresponding two spaces $V_{ik}$ span at least three dimensions.
+Thus $F([e_j,y])$ lies in an affine space of dimension at most one
+and also on a unit sphere, so it is a singleton by connectedness.
+This gives $F(y)=v_j$ for every $j\ne i$, a contradiction.
+
+\subsection*{Five or more colours}
+
+Now $b\le m-2$. Any point $x\in Y$ whose support misses $i,j$ is
+adjacent to the whole side $ij$. Extend the support to a $b$-set $B$
+missing $i,j$ and set $A=B^c\cup\{k\}$ for any $k\in B$.
+The point on the side has $k$th coordinate zero in (II).
+In particular sides with disjoint endpoints have orthogonal difference spaces.
+
+Choose coordinates with $v_i=(e_i-\mathbf1/m)/\sqrt2$, where
+$\mathbf1=(1,\ldots,1)$, and put $n=\mathbf1/\sqrt m$.
+An image point on side $ij$ is equidistant from all the other vertices.
+It is orthogonal to their differences, and hence has the form
+\[
+ z=\alpha v_i+\beta v_j+w n,\qquad d=\alpha+\beta-1.
+\]
+For points $z,z'$ on the images of disjoint sides, subtract one endpoint
+on each side. The resulting differences are orthogonal, and
+$v_i\cdot v_k=-1/(2m)$ for $i\ne k$. Therefore
+\begin{equation}\label{pair}
+ ww'=\frac{dd'}{2m}.
+\end{equation}
+On each side some pair $(w,d)$ is nonzero, since otherwise its image
+would lie on the line through its endpoints.
+
+Regard two sides as neighbours if they have disjoint endpoints. This
+graph is connected since two sides meeting at a vertex have a common
+neighbour. It contains the odd cycle $12,34,15,23,45,12$.
+If $d$ vanished identically on a side, $w$ would vanish identically on
+each neighbour by \eqref{pair}, and conversely. Following an odd closed
+walk from that side back to itself would force both to vanish there.
+
+Fixing a point with $w'\ne0$ on a neighbour now gives $w=\lambda d$
+on each side. Neighbouring constants satisfy $\lambda\lambda'=1/(2m)$.
+The odd cycle and connectedness force a common value $\pm1/\sqrt{2m}$.
+Reflect in $n^\perp$ if necessary to make it positive. After translation
+by $\mathbf1/(m\sqrt2)$ the vertices become $e_i/\sqrt2$ and a point
+on the image of side $ij$ becomes
+\[
+ \frac{\alpha e_i+\beta e_j}{\sqrt2}.
+\]
+Its distance to an off-side vertex is one, so its norm is $1/\sqrt2$.
+The difference space therefore fills the $ij$ coordinate plane.
+
+\newpage
+\noindent If $x\in Y$ misses $i,j$ in its support, $F(x)$ is now at distance one
+from every image point of side $ij$. Since those points have constant norm,
+$F(x)$ is orthogonal to their differences. Its coordinates $i,j$ vanish
+and its norm is $1/\sqrt2$. At least two indices are missing, so
+$\supp F(x)\subseteq\supp x$ for every $x$. On an edge of $H$ the images have
+zero inner product and can share at most one nonzero coordinate by
+(I) and (II). Thus their supports are disjoint even though signs are
+unrestricted. The $m$ closed regions where $|F_i|$ is maximal would
+cover $H$ by independent sets. This contradicts Section~\ref{sharp}
+and proves Theorem~\ref{dimension}.
+
+\section{Diameter partitions and related work}\label{applications}
+
+Take a bounded subset of $\R^4$ of positive diameter, scale its diameter
+to one and let $X$ be its closure. Join points of $X$ at distance one.
+A partition of the original set into at most five parts of strictly smaller
+diameter yields a closed five-set cover by taking closures. Conversely each
+nonempty closed independent set in $X$ is compact and has diameter
+strictly below one. Restrict such a cover to the original set, remove
+overlaps in order and discard empty sets. Thus the partition exists
+exactly when there is a score with $J<1/9$. The example at equality
+needs six dimensions even to preserve the specified edges. We have
+neither shown sharpness within four-dimensional diameter graphs nor
+constructed a score below the threshold for all of them.
+
+\paragraph{Related work.}
+The cover invariant is the two-point case of Gromov's topological
+chromatic number \cite[p.~42]{G}. His definition uses open sets.
+For closed graphs here one may thicken the closed sets as in
+Section~\ref{tie} or shrink a finite open cover by normalised distance
+functions. The thickening property is local independence in the sense
+of DeCorte, de Oliveira Filho and Vallentin \cite[Theorem~2.2]{DV}.
+For finite graphs the scores with $J=0$ form the usual
+product-of-simplices model of $\operatorname{Hom}(G,K_m)$
+\cite[Definition~1.2]{BK}, since the supports on an edge are disjoint.
+For a related net argument with free Lipschitz actions of finite groups
+see Martinez-Figueroa \cite[Theorem~4.2(1)]{MF}.
+
+Schuetz, Brubaker, Zhu and Katzgraber \cite[pp.~4--5]{GNN}
+use the sum of edge inner products in their loss function (9) and
+describe assigning a most probable colour at each vertex.
+Mundinger et al.\ \cite[Eq.~(2) and Proposition~3.1]{M} average
+the clash probability over planar unit pairs with the first point in a square. They show that
+zero loss permits rounding with almost everywhere success.
+Here the largest edge inner product controls all edges at once.
+The equality case requires choosing among ties, and the distinction
+between ordinary colouring and closed covers persists even when
+the sharp value is attained. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{BK} E.~Babson and D.~N.~Kozlov.
+\href{https://arxiv.org/abs/math/0310056v4}{Complexes of graph homomorphisms}.
+arXiv:math/0310056v4, 2005.
+\bibitem{DV} E.~DeCorte, F.~M.~de Oliveira Filho and F.~Vallentin.
+\href{https://arxiv.org/abs/1804.09099v4}{Complete positivity and distance-avoiding sets}.
+arXiv:1804.09099v4, 2023.
+\bibitem{G} M.~Gromov.
+\href{https://www.ihes.fr/~gromov/wp/site/wp-content/uploads/2018/08/problems-sept2014-copy.pdf}{Number of Questions}.
+Manuscript, 3 October 2014.
+\bibitem{KKM} B.~Knaster, C.~Kuratowski and S.~Mazurkiewicz.
+\href{https://doi.org/10.4064/fm-14-1-132-137}{Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe}.
+Fund. Math. \textbf{14} (1929), 132--137.
+\bibitem{MF} F.~Martinez-Figueroa.
+\href{https://arxiv.org/abs/2110.06453v1}{Generalized Borsuk Graphs}.
+arXiv:2110.06453v1, 2021.
+\bibitem{M} K.~Mundinger, M.~Zimmer, A.~Kiem, C.~Spiegel and S.~Pokutta.
+\href{https://proceedings.mlr.press/v267/mundinger25a.html}{Neural Discovery in Mathematics: Do Machines Dream of Colored Planes?}
+PMLR \textbf{267} (2025), 45236--45255.
+\bibitem{GNN} M.~J.~A.~Schuetz, J.~K.~Brubaker, Z.~Zhu and H.~G.~Katzgraber.
+\href{https://arxiv.org/abs/2202.01606v3}{Graph Coloring with Physics-Inspired Graph Neural Networks}.
+arXiv:2202.01606v3, 2022.
+\end{thebibliography}
+\end{document}
